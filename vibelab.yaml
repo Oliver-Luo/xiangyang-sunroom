@@ -1,0 +1,46 @@
+# PICO Vibe Lab release configuration for 向阳 (XiangYang)
+
+app:
+  id: "7715525684290027562"
+  name: "向阳"
+  slogan: "把一年四季的真实阳光搬进眼前：桌案剖面沙盘与 1:1 实景客厅双空间日照仪"
+  description: |
+    【PICO Space Program 参赛作品】《向阳》是一款基于 Unity 6 与 PICO SpatialAdapter 打造的空间日照与采光沙盘（纯离线天文几何模拟，无地图、无网络依赖）。
+
+    选房、看户型、摆书桌和沙发时，平面户型图只能写“南北通透”，却看不到冬至正午阳光能不能照到沙发、夏至正午会退到窗台哪里、正西户型下午五点半会不会西晒、以及低楼层对面 18 层高楼何时遮光。《向阳》把中国 8 座代表城市（北京/上海/广州/成都/哈尔滨/乌鲁木齐/拉萨/三亚）、5 种朝向、3 档楼层遮挡（22F/10F/3F）和全年 365 天 × 全天真太阳时，直接放进你的客厅。
+
+    核心空间交互与视觉体验：
+    • Shared Space 桌案沙盘 ↔ Full Space 1:1 样板间双空间切换：在 Shared Space 透视模式下，一座精装剖面客厅微缩沙盘悬浮于现实桌面，上方环绕冬至/春秋分/夏至 3D 太阳轨迹弧；一键步入 Full Space 1:1 沉浸客厅，近距离查看三扇落地窗光柱落到白橡木地板、羊毛地毯与亚麻沙发上的真实进深。
+    • 精准天文与遮挡推演：内置 NOAA 双精度太阳高度角/方位角与均时差计算（如乌鲁木齐冬至真太阳正午约 14:07、北京冬至正午 26.7° 进深 4.38 m vs 夏至 73.5° 进深 0.69 m），切至低层 3F 对面现代住宅高楼升起，全屋立刻从暖阳漫反射切入冷灰遮阴状态。
+    • 全程 0 GC 流畅拖拽与真实 PBR 样板间质感：5 件高精 PBR 家具模型与全套建筑法线/粗糙度贴图，365 天 × 12 小时连续拖拽 0 B 托管堆分配，支持一键四季延时演示。
+
+    免责声明：天文几何日照模拟，仅供参考，不构成购房或建筑日照合规依据。
+  tags:
+    - vibelab_server_vibe_app_tag_utility
+  category: "application"
+  icon: "assets/icon.jpg"
+  landscape: "assets/landscape.png"
+  detail_images:
+    - "assets/detail-1.png"
+    - "assets/detail-2.png"
+    - "assets/detail-3.png"
+    - "assets/detail-4.png"
+    - "assets/detail-5.png"
+  videos: []
+
+version:
+  name: "1.0.0"
+  notes: "v1.0.0 首发：支持 Shared Space 桌案剖面沙盘（含 3D 太阳轨迹弧）与 Full Space 1:1 精装 PBR 样板间双空间无缝切换，内置 8 城 × 5 朝向 × 3 档楼层遮挡 NOAA 双精度天文日照推演、西晒预警、有光暖调/遮挡冷灰氛围联动与四季延时演示，纯离线零权限运行。"
+  review_notes: "基于 Unity 6 与 PICO SpatialAdapter 构建（支持 Constrained Shared Space 与 Unconstrained Full Space 双 SpatialCamera 实时切换），纯离线无网络权限；底部悬浮面板可直接切换城市、朝向、楼层（推荐体验 高层22F→低层3F 遮挡与 正西 17:30 西晒）、冬至/春分/夏至/秋分节气、四季延时与桌案沙盘/1:1房间切换，同时底部常驻合规免责声明。"
+
+build:
+  repo_url: "https://github.com/Oliver-Luo/xiangyang-sunroom"
+  repo_visibility: "private"
+  tech_stack: "unity"
+  ai_tool: "custom"
+  ai_model: "Gemini"
+  features:
+    - mixed_reality
+    - hand_tracking
+    - controller_support
+  teammates: []
