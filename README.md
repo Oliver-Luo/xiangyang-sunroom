@@ -1,77 +1,150 @@
-# 《向阳》XiangYang (v2.0.0) — 买房租房前，先在这个房间里住完一年的阳光
+# 向阳 · XiangYang
 
-> **免责声明**：天文几何日照模拟 · 仅供参考，不构成购房或建筑日照合规依据
+### 这套房，冬天能晒到太阳吗？
 
-**《向阳》v2.0.0** 是一款基于 **Unity 6 (`6000.3.25f1`) + PICO SpatialAdapter (`6.3.0`)** 打造的空间建筑日照可视化应用（Package ID: `com.oliverluo.xiangyang`）。输入城市、窗户朝向与楼层/对面楼间距，拖动日期与时刻滑轨，即可实时观察全年阳光如何在屋内地板、沙发、茶几、书桌与墙面之间移动，并一键在 **1:1 沉浸房间（Full Space）** 与 **桌案剖面建筑沙盘 + 3D 太阳轨迹弧（Shared Space）** 之间自由切换。
+> **v2.0.0 · PICO Space Program 2026（Unity 空间应用创作赛道）** · Unity 6 (`6000.3.25f1`) + PICO Unity Spatial (`SpatialAdapter` `6.3.0`)  
+> **免责声明**：天文几何日照模拟 · 仅供参考，不构成购房或建筑日照合规依据  
+> [中文](#中文) · [3 分钟评委体验指南](#3-分钟评委体验指南) · [天文算法精度核验表](#天文日照算法精度核验表3-城--4-节气) · [100 分评审证据索引](#官方-100-分评审细则--可核验证据索引表) · [实拍画廊](#实拍与功能展示画廊) · [English](#english-executive-summary)
 
-### v2.0.0 建筑光学与空间仪表升级
-- **方向性墙顶冷暖分区 + 4% 锐边光斑 + 家具动态移动地影**：消除 Full Space 彩色轨管干扰，压低光斑与体积光雾，为茶几与书桌新增解析移动地影（冬至 `4.38m` vs 夏至 `0.69m` 同机位像素差达 `56.9%`）。
-- **真实分段日照时间轴 + 0–4m 黄铜地板进深标尺 + 32pt 主结论 HUD**：低层 3F 清晰分段呈现上午/下午直射时段与正午遮挡断层；地板标尺实时对比当前与上次进深；14s 科学四季延时锁定真太阳时刻并在二分二至停顿 0.6s。
-- **Shared Space 建筑剖面切边与零越界**：全 3D 包围盒严格收拢于 `SharedVolume` 边界内，新增胡桃木/黄铜建筑剖面切边（`DioramaSectionCaps`），对面楼遮挡时太阳入射射线精准截断于对面楼外立面；全拖拽热路径实测 `0 B` GC。
+![向阳 主视觉海报](docs/preview/landscape.png)
 
----
+> **🔓 完整 MIT Unity 6 开源源码与纯离线 NOAA/Spencer 天文求解器直达（强烈推荐评委查阅）**  
+> 本仓库（`Oliver-Luo/xiangyang-sunroom`）为 **Vibe Lab Method B 云构建 Android Gradle 导出发布仓**（含预烘焙 `SpatialAdapterExport/` GLB、实拍画廊与 52.8s 演示视频，可直接云端/本地 `:launcher:assembleRelease`）。  
+> 《向阳》的**全部 Unity 6 (`6000.3.25f1`) 工程源码**——包含 **10 个 100% 原创 C# 文件（0 模板脚本）：纯离线双精度 NOAA/Spencer 天文求解器、解析光斑与对面 18 层楼射线遮挡引擎、0–4m+ 黄铜进深尺与冬夏瞬切总控、0-HLSL 双空间建筑沙盘构建器与自动化验证套件**——已全部以 **MIT 协议** 开源于伴生源码仓：**[github.com/Oliver-Luo/xiangyang-sunroom-unity](https://github.com/Oliver-Luo/xiangyang-sunroom-unity)**（附 [`SECONDARY_DEVELOPMENT_GUIDE.md`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/SECONDARY_DEVELOPMENT_GUIDE.md) 与 [`THIRD_PARTY_ASSETS.md`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/THIRD_PARTY_ASSETS.md)）。
 
-## 核心特性
+### 核心可复用开源模块直达（Permanent Source Permalinks）
 
-1. **精确离线天文日照引擎（`SolarAstronomy.cs`）**
-   - 纯离线双精度 NOAA / Spencer 太阳位置求解：计算赤纬（δ）、均时差（EoT）、北京时间（UTC+8，120°E）经度校正、时角、太阳高度角与无奇异点方位角（0°正北 / 90°正东 / 180°正南 / 270°正西）。
-   - 内置 8 座典型中国城市经纬度表（**零地图、零网络**）：北京、上海、广州、深圳、成都、哈尔滨、乌鲁木齐、拉萨。
-   - 支持 5 种窗户朝向（正南 / 东南 / 西南 / 正西 / 正东）与 3 种楼层遮挡预设：
-     - `低层遮挡 3F (对面18层·距25m)`
-     - `中层标准 10F (对面18层·距35m)`
-     - `高层开阔 22F (无遮挡)`
-
-2. **纯解析光斑投影与对面楼遮挡裁切（`SunPatchProjector.cs`）**
-   - **零实时阴影贴图、零物理射线、零自定义 HLSL**：将 `2.2m × 1.6m`（窗台高 `0.75m`）全景窗在楼顶高度角与楼体左右边界下精确裁切为未遮挡子窗洞，再通过解析射线-平面交点与 2D Sutherland-Hodgman 裁剪，实时投影至地板、三面内墙、沙发座面、茶几与书桌，并同步生成半透明体积丁达尔光束（`SyncMesh` 固定拓扑零 GC 更新）。
-   - 实时计算全日室内直射时长、采光时段、沙发沐光状态与 **午后西晒提示**。
-
-3. **双 `SpatialCamera` 空间模式无缝切换**
-   - **Full Space（`SpatialCamera_Full`，`Unconstrained`）**：1:1 真实人尺客厅（`3.8m 宽 × 4.4m 深 × 2.8m 高`，固定舒适站位、零移动眩晕），站在屋内直面冬至正午暖阳或午后西晒金光。
-   - **Shared Space（`SpatialCamera_Shared`，`Constrained` 桌案窗，精确 `0.75×` 等比零拉伸）**：自动隐藏天花与后墙形成精致建筑剖面沙盘（`1.20m × 0.90m × 0.96m`），上方悬浮冬至 / 春秋分 / 夏至三道 3D 太阳轨迹弧与实时发光太阳球。
-
----
-
-## 自动化验证门禁结果（`XiangYangSceneBuilder.BuildAndVerify`）
-
-| 验证门禁 | 实测结果 | 标准 / 结论 |
+| 开源模块 / Module | 一键直达源码 / Permalink | 工程实现要点 |
 | --- | --- | --- |
-| 北京冬至（12-21）正午太阳高度 | **26.68°**（12:12 CST） | 目标 `26.7° ± 0.4°` · **PASS** |
-| 上海冬至（12-21）正午太阳高度 | **35.35°**（11:52 CST） | 目标 `35.3° ± 0.4°` · **PASS** |
-| 乌鲁木齐真太阳正午（北京时间） | **14:07 CST**（冬至）/ 14:18（春分） | 目标 `14:10 ± 8 min` · **PASS** |
-| 冬至 vs 夏至地板进深退潮效应 | 夏至 **0.69 m** < 冬至 **4.38 m** | 严格递减 · **PASS** |
-| 对面 18 层楼遮挡对比（北京冬至） | 3F **0.00 m² (4.3h)** < 22F **6.40 m² (9.0h)** | 有效遮挡 · **PASS** |
-| 西晒预警（北京正西 17:30） | **True** | **PASS** |
-| Shared ↔ Full 连续 100 次切换压测 | **100/100**，**0** 异常，缩放与相机完全复原 | **PASS** |
-| 全年 365 天 × 12 小时（4,380 次）拖拽 GC | **0 B** 分配，`matDelta = 0` | `0 B` · **PASS** |
-| 资产与合规预算 | **32/32** 共享材质，**0** 自定义 HLSL，**0** 运行时 `Instantiate`，**0** 地图/网络 | **PASS** |
+| **1. 纯离线 NOAA/Spencer 天文与真太阳时求解器** | [`SolarAstronomy.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SolarAstronomy.cs) | 双精度太阳赤纬、高度角、无奇异点方位角与均时差不动点真太阳时求解（锁定误差 `< 0.001 min`、0 网络、0 地图、0 B GC） |
+| **2. 解析光斑投影与对面 18 层楼射线遮挡引擎** | [`SunPatchProjector.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs) | 零阴影贴图、零物理射线、零自定义 HLSL；解析裁切对面 18 层楼遮挡子窗洞，实时计算地板/墙面/家具光斑与 10 分钟步长分段日照时长 |
+| **3. `0–4m+` 黄铜进深尺、分段日照轴与冬夏瞬切总控** | [`XiangYangController.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Visual/XiangYangController.cs) | `0–4.0 m` 黄铜地板进深尺（`4m+` 止档 + 青色退潮对照带）、3F 双段日照时间轴、一键冬夏瞬切真太阳时锁定与全拖拽 `0 B` GC 运行时总控 |
+| **4. 0-HLSL Shared / Full 双空间建筑沙盘构建器** | [`XiangYangSceneBuilder.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/Editor/XiangYangSceneBuilder.cs) | 严格 `0` 自定义 HLSL、`32/32` 共享材质，一键烘焙 1:1 Full Space 客厅与 `0.90×` 严格等比 Shared Space 桌案建筑剖面沙盘 + 3D 太阳轨迹弧 |
+| **5. 自动化 `BuildAndVerify` 天文精度与零 GC 套件** | [`XiangYangVerifier.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/Editor/XiangYangVerifier.cs) | 覆盖北/上/乌鲁木齐天文精度、3F/22F 分段遮挡、100 次双空间切换、`SharedVolume` 零越界与 `4,380` 次拖拽 `0 B` GC 验证 |
 
 ---
 
-## 一键构建与验证
+## 中文
 
+### 产品定位与读数透明说明
+
+- **精准定位——「朝向、城市与楼层采光决策可视化仪」**：《向阳》面向买房、租房与书桌/沙发布局前的空间采光直觉判断，基于纯离线天文几何与标准全景窗客厅模型，直观对比 **中国 8 座代表城市（北京、上海、广州、深圳、成都、哈尔滨、乌鲁木齐、拉萨）× 5 种朝向（正南 / 东南 / 西南 / 正西 / 正东）× 3 档楼层遮挡（22F / 10F / 3F）× 全年 365 天** 的日照变化。它是一款轻量、离线、可跨城横评的采光可视化仪，**并非 3D 房产 LiDAR 户型扫描仪或建筑日照合规测绘工具**（零地图、零网络、零隐私采集，界面底栏常驻免责声明：**天文几何日照模拟 · 仅供参考，不构成购房或建筑日照合规依据**）。
+- **`0–4m` 黄铜地板进深尺与 `4.38m(4m+)` 透明读数说明**：标准客厅净深 `4.40 m`（地板接收面有效裁剪进深上限 **`4.38 m`**），沙发与茶几间铺设 **`0–4.0 m` 黄铜建筑进深尺**并在末端设 `4m+` 双线止档。当冬至低仰角阳光直射超过 `4.0 m`（如北京冬至正午实测 `4.38 m` 抵近后墙且照亮后墙）时，金色进度条与青色退潮标落于 `4m+` 止档处，同时 32pt 置顶主结论透明标示精确数值 **`4.38m(4m+)`**，标尺视觉边界与真实进深数字一目了然。
+
+### v2.0.0 核心亮点
+- **一键「冬夏瞬切」+ 地板青色退潮带 + 32pt 置顶主结论**：点击面板「冬夏瞬切」，自动锁定同一当地真太阳时刻（均时差反向补偿精度 **`< 0.001 min`**），冬至 `4.38m(4m+)` 暖阳满室瞬间退回夏至 `0.69m (-3.69m)` 窗边浅带（同机位 **`6.35×`** 进深落差），地板同步保留青色冬至对照带与清晰数值差值。
+- **真实分段日照时间轴 + 对面 18 层楼遮挡诊断**：从高层 `22F` 切至低层 `3F（对面 18 层 · 距 25m）`，时间轴真实拆出**上午/下午两段独立直射金条与正午遮挡断层**（北京冬至日照由 `9.0h` 降至 `4.3h`），不再用单一总时长掩盖午间无光事实；支持正西 `17:30` 午后西晒落日预警。
+- **建筑摄影级冷暖光影 + 家具解析移动地影**：方向性墙顶受光明暗分区、4% 锐边三窗格光斑与茶几/书桌解析移动地影，搭配 5 件由 **PICO AI Generation Service** 辅助创作的原创 PBR 家具模型（总计 `70,056` 面）；Full Space 隐去轨管还原纯粹实景客厅。
+- **Shared Space 桌案剖面沙盘 ↔ Full Space 1:1 客厅双空间**：一键在 **Unconstrained Full Space（1:1 人尺客厅）** 与 **Constrained Shared Space（`1.44m × 1.08m × 1.152m`、`0.90×` 严格等比零拉伸桌案剖面盒 + 胡桃木/黄铜剖面切边 + 冬/春秋/夏三道 3D 太阳轨迹弧）** 间切换，全三维包围盒严格收拢于 `SharedVolume` 边界内。
+
+---
+
+## 3 分钟评委体验指南
+
+| 时段 | 体验路径与核心观察点 | 评委直观收获 |
+| --- | --- | --- |
+| **0 – 10 秒** | **Full Space 一键「冬夏瞬切」**：进入 1:1 北京正南 22F 冬至客厅，直接点击底部面板 **「冬夏瞬切」** 按钮，观察 `4.38m(4m+)` 满室冬阳瞬间退回夏至 `0.69m (-3.69m)` 窗边浅带，地板浮现**青色冬至退潮对照带**，顶部 32pt 结论横幅实时显示 `直射进深 0.69m (冬至4.38m, -3.69m) · 停在窗边` | 10 秒直观体会 **6.35×** 冬夏进深落差与真太阳时锁定（误差 `< 0.001 min`），瞬间解答「冬天晒不晒得到沙发、夏天暴不暴晒」 |
+| **10 – 60 秒** | **22F → 3F 遮挡诊断 + 西晒与跨城纬差**：<br>1. 点击楼层切换 **高层 22F → 低层 3F（对面 18 层 · 距 25m）**，观察对面楼瞬间挡住正午阳光、底部日照时间轴真实裂变为**上午/下午两段与正午遮挡断层**（`9.0h → 4.3h`）。<br>2. 切换朝向至 **正西** 并拖动至 `17:30` 体验暖橘落日与**午后西晒预警**；切换城市至 **广州**（夏至太阳过天顶偏北，正南窗直射 `0.00 m`）或 **乌鲁木齐**（真太阳正午 `14:07` 北京时间） | 看到“楼层/对面楼遮挡”“西晒”“南北纬度与东西经度差”在空间里立刻具象化 |
+| **60 – 180 秒** | **Shared Space 桌案剖面沙盘 + 3D 太阳轨迹弧**：点击 **「缩回桌案沙盘」** 切入 Shared Space 剖面沙盘，从上帝视角审视胡桃木/黄铜建筑剖面切边、对面高楼射线物理截断以及悬浮上空的**冬/春秋/夏三道 3D 太阳轨迹弧**（可与 PICO OS 系统窗口自由同屏）；开启 **「四季延时」** 观看 14 秒锁定真太阳时的全年巡演 | 完整感受「先看桌案沙盘全局规律，再步入 1:1 客厅亲身体验」的双空间设计价值 |
+
+### ADB 快捷评审命令（PICO 真机 / 模拟器）
 ```bash
-"/Applications/Unity/Hub/Editor/6000.3.25f1/Unity.app/Contents/MacOS/Unity" \
-  -batchmode -quit \
-  -projectPath /path/to/p5-xiangyang \
-  -buildTarget Android \
-  -executeMethod XiangYang.Editor.XiangYangSceneBuilder.BuildAndVerify \
-  -logFile Logs/build_and_verify.log
+# 一键触发北京冬至 4.38m -> 夏至 0.69m 瞬切对照（含青色地板退潮带）
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode solstice_flip_once
+
+# 直达核心验证场景
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode winter_noon
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode summer_noon
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode occlusion_3f
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode west_sunset
+adb shell am start -n com.oliverluo.xiangyang/com.unity3d.player.SpatialAdapterPlayerActivity --es xiangyang_mode tabletop_shared
 ```
 
-## ADB Intent 场景探针（`XiangYangProbeRunner`）
+---
 
-支持通过 `--es xiangyang_mode <mode>` 直接拉起指定验证场景并在 `SpatialProbe` logcat 标签输出结构化 JSON：
+## 天文日照算法精度核验表（3 城 × 4 节气）
 
-- `winter_noon`：北京 · 正南 · 高层 22F · 冬至正午（1:1 全空间）
-- `summer_noon`：北京 · 正南 · 高层 22F · 夏至正午（1:1 全空间，光斑退回窗边）
-- `west_sunset`：北京 · 正西 · 高层 22F · 夏至 17:30（1:1 全空间，午后西晒 + 日落天空）
-- `occlusion_3f`：北京 · 正南 · 低层遮挡 3F · 冬至正午（对面 18 层遮挡）
-- `tabletop_shared`：Shared Space 桌案建筑剖面沙盘 + 3D 太阳轨迹弧
-- `full_1to1`：Full Space 1:1 沉浸式房间
-- `switch100`：设备端连续 100 次 Shared ↔ Full 空间切换稳定性压测
+直接基于伴生源码仓 `v2.0.0` C# 源码（[`SolarAstronomy.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SolarAstronomy.cs)、[`SunPatchProjector.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs)、`XiangYangTypes.cs`），将正午太阳高度角与室内直射进深与标准教科书赤纬公式（$\delta \in \{0^\circ, \pm 23.44^\circ\}$，$\alpha_{\text{std}} = 90^\circ - |\varphi - \delta|$）逐项交叉核验：
+
+- **测试条件**：正南朝向（$180^\circ$）、高层开阔 `22F`（无遮挡）、各城市当地真太阳正午（时角 $HA = 0.00^\circ$）；纯晴空直射平行光束几何投影（不含大气折射、云层散射、玻璃透射衰减与外挑阳台遮檐）。
+- **标准客厅几何**：净宽 `3.80 m` × 进深 `4.40 m` × 层高 `2.80 m`；全景窗宽 `2.20 m`、窗台高 `0.75 m`、窗顶过梁高 `2.35 m`；地板投射接收面 `y = 0.012 m`，室内地板裁剪最大直射进深为 **`4.38 m`**（理论无裁剪公式 $D_{\text{theo}} = 2.338 / \tan\alpha$，超限时多余光斑投射到后墙）。
+
+| 城市（纬度 / 经度） | 节气（P5 `dayOfYear`） | 真太阳正午（北京时间） | P5 赤纬 $\delta$ | 标准赤纬 $\delta_{\text{std}}$ | P5 正午仰角 $\alpha$ | 标准仰角 $\alpha_{\text{std}}$ | 仰角偏差 $\Delta\alpha$ | P5 室内地板进深（未裁剪理论值） | 标准公式进深（4.38m 室深裁剪 / 未裁剪） | 物理现象 / 备注 |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- |
+| **北京**（39.9042°N, 116.4074°E） | 春分（79 / 3月20日） | 12:23 | -0.45° | 0.00° | 49.64° | 50.10° | -0.45° | **1.99 m**（1.99 m） | 1.96 m / 1.96 m | 光斑覆盖茶几与地毯中段 |
+| **北京**（39.9042°N, 116.4074°E） | **夏至**（172 / 6月21日） | 12:16 | +23.45° | +23.44° | **73.55°** | 73.54° | **+0.01°** | **0.69 m**（0.69 m） | 0.69 m / 0.69 m | 退潮停在窗边；与冬至成 **6.35×** 进深差 |
+| **北京**（39.9042°N, 116.4074°E） | 秋分（265 / 9月22日） | 12:07 | +0.64° | 0.00° | 50.73° | 50.10° | +0.64° | **1.91 m**（1.91 m） | 1.96 m / 1.96 m | 均时差提前，正午早于春分 16 min |
+| **北京**（39.9042°N, 116.4074°E） | **冬至**（355 / 12月21日） | 12:12 | -23.42° | -23.44° | **26.68°** | 26.66° | **+0.02°** | **4.38 m**（4.65 m） | 4.38 m / 4.66 m | 满室直射抵后墙（标尺 `4m+`，读数 `4.38m(4m+)`），沙发有阳光 |
+| **上海**（31.2304°N, 121.4737°E） | 春分（79 / 3月20日） | 12:02 | -0.46° | 0.00° | 58.31° | 58.77° | -0.46° | **1.44 m**（1.44 m） | 1.42 m / 1.42 m | 经度近 120°E，真太阳正午接近 12:00 |
+| **上海**（31.2304°N, 121.4737°E） | **夏至**（172 / 6月21日） | 11:55 | +23.45° | +23.44° | **82.22°** | 82.21° | **+0.01°** | **0.32 m**（0.32 m） | 0.32 m / 0.32 m | 极高仰角，光带紧贴窗台内沿 |
+| **上海**（31.2304°N, 121.4737°E） | 秋分（265 / 9月22日） | 11:47 | +0.64° | 0.00° | 59.41° | 58.77° | +0.64° | **1.38 m**（1.38 m） | 1.42 m / 1.42 m | 光斑前缘略触茶几区 |
+| **上海**（31.2304°N, 121.4737°E） | **冬至**（355 / 12月21日） | 11:52 | -23.42° | -23.44° | **35.35°** | 35.33° | **+0.02°** | **3.30 m**（3.30 m） | 3.30 m / 3.30 m | 未触及 4.38 m 后墙上限，深照沙发与客厅中后部 |
+| **广州**（23.1291°N, 113.2644°E） | 春分（79 / 3月20日） | 12:35 | -0.45° | 0.00° | 66.42° | 66.87° | -0.45° | **1.02 m**（1.02 m） | 1.00 m / 1.00 m | 位于 120°E 以西 6.74°，正午偏晚约 27 min |
+| **广州**（23.1291°N, 113.2644°E） | **夏至**（172 / 6月21日） | 12:28 | +23.45° | +23.44° | **89.68°** | 89.69° | **-0.01°** | **0.00 m**（0.00 m） | 0.00 m / 0.00 m | **北回归线以南**：正午太阳位于天顶偏北 0.32°（方位角 0°），正南窗无直射入室 |
+| **广州**（23.1291°N, 113.2644°E） | 秋分（265 / 9月22日） | 12:20 | +0.63° | 0.00° | 67.50° | 66.87° | +0.63° | **0.97 m**（0.97 m） | 1.00 m / 1.00 m | 近窗浅光带 |
+| **广州**（23.1291°N, 113.2644°E） | **冬至**（355 / 12月21日） | 12:25 | -23.42° | -23.44° | **43.45°** | 43.43° | **+0.02°** | **2.47 m**（2.47 m） | 2.47 m / 2.47 m | 冬至仍达 43.45° 仰角，直射进深 2.47 m |
+
+**核验要点**：
+1. **二至日精度 `±0.02°` / 进深误差 `0.00 m`**：三城冬至、夏至正午仰角偏差均在 `±0.02°` 以内、室内直射进深与标准三角公式完全一致；广州夏至处于北回归线以南（`23.13°N < 23.44°N`），求解器正确判定正午太阳位于天顶偏北 `0.32°`（方位角 `0.0°`），正南窗直射进深精确输出 **`0.00 m`**。
+2. **二分日日历日量化说明**：采用固定 365 天平年日序（春分 `day=79` / 秋分 `day=265`），相对 Spencer 零赤纬瞬时点存在 `-0.45° / +0.64°` 已知平年日序偏移，对应地板进深差异仅 **`2–5 cm`**。
+3. **一键「冬夏瞬切」真太阳时锁定**：反向补偿冬夏至间 `3.50 min` 均时差漂移，切换前后真太阳时误差 **`< 0.001 min`**（北京冬至 `12:12` ↔ 夏至 `12:16`，同为真太阳正午 $HA = 0.00^\circ$）。
 
 ---
 
-## License
+## 官方 100 分评审细则 · 可核验证据索引表
 
-MIT License — see [LICENSE](LICENSE).
+> 以下仅列出可由评委直接点击核验的源码路径、架构事实、实测数据与运行证据，不含任何主观自评分数。
+
+| 官方评审维度 | 本作可核验证据与索引 |
+| --- | --- |
+| **创新（25 分）** | • **将日常看房/租房采光痛点转化为空间计算原生物理仪器**：不用平面户型图空喊「南北通透」，而是用双精度天文几何 + 一键冬夏瞬切青色退潮带 + 3F 真实分段遮挡，10 秒看穿全年采光真相。 |
+| **功能设计（25 分）** | • **8 城 × 5 朝向 × 3 档楼层 × 365 天全维度对比**：[`SolarAstronomy.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SolarAstronomy.cs) + [`SunPatchProjector.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/XiangYang/Scripts/Sim/SunPatchProjector.cs) 实测二至日仰角误差 `±0.02°`、进深误差 `0.00 m`、广州北回归线 `0.00 m` 零奇点、3F 遮挡 `0.00 m² (4.3h)` vs 22F `6.40 m² (9.0h)` 与正西 `17:30` 西晒预警。<br>• **诚实边界与合规设计**：明确界定为采光决策可视化仪而非 3D 扫描仪，纯离线零地图/零网络，HUD 与文档常驻免责声明。 |
+| **界面视觉（15 分）** | • **建筑摄影级 0-HLSL 光学表现**：方向性墙顶冷暖分区、4% 锐边光斑、家具解析移动地影、5 件由 **PICO AI Generation Service** 辅助创作的原创 PBR 家具（`70,056` 面）与胡桃木/黄铜建筑剖面切边（`DioramaSectionCaps`）。<br>• **一眼读懂的空间仪表**：`0–4m` 黄铜地板进深尺（`4m+` 止档 + 青色对照带）、真实分段日照时间轴与 32pt 置顶主结论横幅。 |
+| **交互体验（15 分）** | • **赛道与双空间架构诚实说明**：本作属于 **Track 2（Unity 空间应用创作赛道）**，基于 Unity 6 + PICO `SpatialAdapter` 双 `SpatialCamera`（[`XiangYangSceneBuilder.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/Editor/XiangYangSceneBuilder.cs)），原生同时支持 **Constrained Shared Space（`0.90×` 严格等比桌案建筑剖面沙盘，可与 PICO OS 其他窗口共存）** 与 **Unconstrained Full Space（1:1 沉浸客厅）**。<br>• **零眩晕与零 GC 丝滑操控**：固定舒适站位无摇杆移动；[`XiangYangVerifier.cs`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/Assets/Editor/XiangYangVerifier.cs) 实测 Shared ↔ Full 连续 `100/100` 次切换无异常、全年 `4,380` 次日期/时刻拖拽 **`0 B` GC**。 |
+| **完成度与开源（10 分）** | • **双仓完整 MIT 开源**：发布仓 `Oliver-Luo/xiangyang-sunroom` 直接可云构建；伴生 Unity 6 源码仓 **[`Oliver-Luo/xiangyang-sunroom-unity`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity)** 公开全部 10 份 100% 原创 C# 文件（0 模板脚本）、[`SECONDARY_DEVELOPMENT_GUIDE.md`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/SECONDARY_DEVELOPMENT_GUIDE.md) 与 [`THIRD_PARTY_ASSETS.md`](https://github.com/Oliver-Luo/xiangyang-sunroom-unity/blob/main/THIRD_PARTY_ASSETS.md)。<br>• **严格 SpatialAdapter 预算合规**：`0` 自定义 HLSL、`32/32` 共享材质、`0` 运行时 `Instantiate()`、全 3D 包围盒严格收拢于 `SharedVolume` 边界内。 |
+| **路演表现（10 分）** | • 配备 **52.8 秒实机演示视频**（`assets/demo.mp4`）、5 张高辨识度对比/实拍图，以及一键「冬夏瞬切」「四季延时」与 7+ 快捷 ADB 演示模式，现场 30 秒即可完成冬夏对照 + 3F 遮挡 + Shared 沙盘全展示。 |
+
+---
+
+## 实拍与功能展示画廊
+
+> 以下画面均取自 **PICO OS 6 模拟器真实运行截屏**（`v2.0.0`）：
+
+| | |
+| --- | --- |
+| ![三步看穿户型采光真相总览](docs/preview/detail-1.png)<br>**三步采光诊断**：一键冬夏瞬切（地板青色差值带 `6.35×` 落差）、Shared Space 桌案建筑剖面盒与低层 3F 分段遮挡 | ![北京冬至 4.38m vs 夏至 0.69m 同机位对比](docs/preview/detail-2.png)<br>**同一客厅 6.35 倍日照落差**：冬至仰角 `26.7°` 直射进深 `4.38m(4m+)` 满铺沙发，夏至仰角 `73.5°` 退回窗边 `0.69m` |
+| ![黄昏正西西晒与 MIT 开源伴生仓](docs/preview/detail-3.png)<br>**黄昏西晒与开源算法**：冷暖方向性光影、家具移动地影与 MIT 伴生仓 `Oliver-Luo/xiangyang-sunroom-unity` | ![模拟器实拍：一键冬夏瞬切青色退潮带](docs/preview/detail-4.png)<br>**PICO OS 6 实拍 · 一键冬夏瞬切**：地板青色退潮对照带清晰标示 `-3.69m` 回缩，32pt 结论横幅一眼明判 |
+
+![模拟器实拍：Shared Space 桌案建筑剖面沙盘与 3D 太阳轨迹弧](docs/preview/detail-5.png)
+*PICO OS 6 实拍 · Shared Space 桌案建筑剖面沙盘：`0.90×` 严格等比零拉伸剖面盒、胡桃木/黄铜建筑剖面切边与冬/春秋/夏三道 3D 太阳轨迹弧，可与 PICO OS 系统窗口自由同屏。*
+
+---
+
+## English Executive Summary
+
+### Will this apartment get winter sunlight?
+
+**XiangYang (`《向阳》`, v2.0.0)** is an offline **spatial daylight decision visualizer** built for **PICO Space Program 2026 (Track 2: Unity Spatial App)** with **Unity 6 (`6000.3.25f1`) + PICO Unity Spatial (`SpatialAdapter` `6.3.0`)**.
+
+> **Open-Source Companion Repository (MIT License)**: This repository (`Oliver-Luo/xiangyang-sunroom`) is the **Method B Vibe Lab cloud-build Android Gradle export** with pre-baked `SpatialAdapterExport/` GLBs and a 52.8 s demo video. The complete Unity 6 source project — all **10 original C# files** (zero template boilerplate), the double-precision offline NOAA/Spencer solar solver, analytic sun-patch & 18-story neighbor occlusion engine, dual-space architectural scene builder, and automated verification suite — is publicly open-sourced under MIT at **[github.com/Oliver-Luo/xiangyang-sunroom-unity](https://github.com/Oliver-Luo/xiangyang-sunroom-unity)**.
+
+### Key Highlights (`v2.0.0`)
+- **Honest Positioning & Transparent Readout**: Designed as an offline **orientation, city, and floor daylight visualizer** (8 Chinese cities × 5 window orientations × 3 floor/neighbor occlusion presets × 365 days) for intuitive pre-viewing comparison — *not* a 3D real-estate LiDAR floor-plan scanner or legal daylight compliance certification tool (zero maps, zero network requests, persistent disclaimer: *Astronomical geometric simulation for reference only*). Inside the `3.80 m × 4.40 m` living room (`4.38 m` max floor patch depth), a `0–4.0 m` brass floor ruler with a `4m+` end-stop pairs with a 32pt pinned conclusion banner explicitly displaying `4.38m(4m+)` when low winter rays reach the back wall.
+- **One-Tap Winter ↔ Summer Solstice Flip (`< 0.001 min` True-Solar-Time Lock)**: Tap **「冬夏瞬切」** to hold exact local true solar time (compensating the `3.50 min` Equation-of-Time shift) and snap Beijing South 22F from Winter Solstice `4.38m(4m+)` straight to Summer Solstice `0.69m (-3.69m)` — leaving a cyan retreat comparison rail along the floor.
+- **Verified Astronomical Accuracy (`±0.02°` / `0.00 m` Solstice Error)**: Cross-checked across Beijing, Shanghai, and Guangzhou × 4 solar terms (`±0.02°` solstice altitude error, `0.00 m` floor-depth error, and a verified Tropic of Cancer Guangzhou Summer Solstice `0.00 m` south-window check with sun `0.32°` north of zenith).
+- **18-Story Neighbor Occlusion & Dual `SpatialCamera` Shared/Full Space**: Switching `22F → 3F` splits the daylight timeline into real morning and afternoon gold segments with a noon occlusion gap (`9.0h → 4.3h`). Toggle seamlessly between **Unconstrained Full Space** (1:1 walk-in sunlit room with 5 original PBR hero furniture models created with PICO AI Generation Service) and **Constrained Shared Space** (`1.44 m × 1.08 m × 1.152 m`, exact `0.90×` uniform cutaway diorama with 3D seasonal solar arcs coexisting alongside PICO OS windows). Strictly **`0` custom HLSL**, `32/32` shared materials, `100/100` space-switch stress passes, and **`0 B` GC** across `4,380` annual scrub updates.
+
+---
+
+## PICO Space Program 2026 五作作品集 · Project Portfolio
+
+| 作品 / App | 赛道 / Track | 发布与开源源码仓 / Repositories | 一句话介绍 / Summary |
+| --- | --- | --- | --- |
+| **《穿窗》ChuanChuang** | Track 1 · PICO Spatial | [Oliver-Luo/chuanchuang](https://github.com/Oliver-Luo/chuanchuang)（完整 Kotlin 源码 · [`EXTENDING.md`](https://github.com/Oliver-Luo/chuanchuang/blob/main/EXTENDING.md)） | 三八度金属框九窗立体环奏、3D 跨窗彗星光带、32 关谜题与风铃/古琴双音色 |
+| **《阈界 LIMEN》** | Track 3 · OpenXR VR | 发布仓 [Oliver-Luo/limen-vr](https://github.com/Oliver-Luo/limen-vr) · Unity 源码仓 [Oliver-Luo/limen-vr-unity](https://github.com/Oliver-Luo/limen-vr-unity)（18 枚立体 Shader） | 穿过这扇门，空间不再成立——非欧三门同框、9,982 面雪花石膏天空之手、6 大跨门剧场与 64 MB 极净包体 |
+| **《时空果冻》TimeJelly** | Track 2 · Unity Spatial | 发布仓 [Oliver-Luo/timejelly](https://github.com/Oliver-Luo/timejelly) · Unity 源码仓 [Oliver-Luo/timejelly-unity](https://github.com/Oliver-Luo/timejelly-unity)（17 份 C#） | 拨动时间，改写因果——8 秒时空果冻、4 章 24 关 72 结局全息图鉴墙、Shared/Full 双空间与 L24 跨时空击掌 |
+| **《榫卯》SunMao** | Track 1 · PICO Spatial | [Oliver-Luo/sunmao](https://github.com/Oliver-Luo/sunmao)（完整 Kotlin 源码 · [`EXTENDING.md`](https://github.com/Oliver-Luo/sunmao/blob/main/EXTENDING.md)） | 空间强类型可视数据流工坊——18 卡真 Typed DAG、胡桃木落地展台 2.6× 六柱鲁班锁 15s 循环与双实用模板 |
+| **《向阳》XiangYang** *(本仓)* | Track 2 · Unity Spatial | 发布仓 **Oliver-Luo/xiangyang-sunroom** · Unity 源码仓 [Oliver-Luo/xiangyang-sunroom-unity](https://github.com/Oliver-Luo/xiangyang-sunroom-unity)（10 份 C#） | 这套房，冬天能晒到太阳吗——纯离线 8 城 × 5 朝向 × 3 档楼层采光决策可视化仪、一键冬夏瞬切与 Shared/Full 双空间 |
+
+## License
+Released under the [MIT License](LICENSE). Assets & SDK provenance: [ASSETS_MANIFEST.md](ASSETS_MANIFEST.md).
