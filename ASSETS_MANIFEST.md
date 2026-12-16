@@ -4,9 +4,9 @@ All 3D models, PBR texture maps, sky panoramas, procedural architectural geometr
 
 ---
 
-## 1. Hero 3D Furniture Meshes (`Assets/XiangYang/Models/` & `Assets/XiangYang/Textures/Hero/`)
+## 1. Hero 3D Furniture & Windowsill Meshes (`Assets/XiangYang/Models/` & `Assets/XiangYang/Textures/Hero/`)
 
-Generated via **PICO SGS (Spatial Generation Service, Tripo v3.1)** from original concept prompts, post-processed into origin-symmetric (`min == -max`) Unity `.obj` meshes and resolution-tiered `512×512` URP/glTF PBR map sets (`BaseMap`, OpenGL tangent-space `Normal`, dual-protocol `R/A + G/B` `MetallicSmoothness`, and cavity-enhanced `AO`):
+Generated via **PICO AI Generation Service** from original concept references, post-processed into origin-symmetric (`min == -max`) Unity `.obj` meshes and resolution-tiered `512×512` URP/glTF PBR map sets (`BaseMap`, OpenGL tangent-space `Normal`, dual-protocol `R/A + G/B` `MetallicSmoothness`, and cavity-enhanced `AO`):
 
 | Asset | Mesh Path | Vertices | Triangles | PBR Maps (`512×512` PNG) | License |
 | --- | --- | ---: | ---: | --- | --- |
@@ -15,7 +15,9 @@ Generated via **PICO SGS (Spatial Generation Service, Tripo v3.1)** from origina
 | Japandi White-Oak & Bouclé Armchair | `Assets/XiangYang/Models/Hero_Armchair.obj` | 8,542 | 11,324 | `Hero_Armchair_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
 | Brushed-Brass & Pleated Dome Floor Lamp | `Assets/XiangYang/Models/Hero_FloorLamp.obj` | 6,441 | 9,540 | `Hero_FloorLamp_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
 | Fiddle-Leaf Fig in Ribbed Ceramic Pot | `Assets/XiangYang/Models/Hero_Plant.obj` | 13,833 | 20,148 | `Hero_Plant_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
-| **Total Hero 3D Budget** | **5 Hero Models** | **47,990** | **70,056** | **20 PBR Texture Maps** | **Original / MIT** |
+| Sunlit Sleeping Ginger Cat (Windowsill) | `Assets/XiangYang/Models/Hero_SunCat.obj` | 7,184 | 11,208 | `Hero_SunCat_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
+| Brushed-Brass Equatorial Armillary Sundial | `Assets/XiangYang/Models/Hero_Sundial.obj` | 8,050 | 11,850 | `Hero_Sundial_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
+| **Total Hero 3D Budget** | **7 Hero Models** | **63,224** | **93,114** | **28 PBR Texture Maps** | **Original / MIT** |
 
 ---
 
@@ -41,4 +43,4 @@ Generated deterministically in C# (`Assets/Editor/XiangYangProceduralAssets.cs`)
 
 - **Procedural Meshes (`Assets/XiangYang/Generated/Meshes/`)**: `ChamferedBox.asset`, `ChamferedCylinder.asset`, `SmoothSphere.asset`, `ArcCapsule.asset`, `LampShadeCone.asset`, `SunQuadXZ.asset`, `SunBeamRibbon.asset`, `SheerCurtainDrape.asset` — all origin-centered and Z-symmetric (`Asymmetric Z AABB meshes = 0`).
 - **Procedural Textures (`Assets/XiangYang/Generated/`)**: `Textures/HudBevelAO.png` (`128×128`), `AppIcon_1024.png` (`1024×1024` launcher icon).
-- **Shared Materials (`Assets/XiangYang/Generated/Materials/`)**: `32/32` standard Unity URP (`Lit` / `Unlit`) `.mat` assets, `0` custom HLSL / ShaderGraph files.
+- **Shared Materials (`Assets/XiangYang/Generated/Materials/`)**: `34/34` standard Unity URP (`Lit` / `Unlit`) `.mat` assets, `0` custom HLSL / ShaderGraph files.

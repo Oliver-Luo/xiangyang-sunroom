@@ -3,15 +3,16 @@
 app:
   id: "7715525684290027562"
   name: "向阳"
-  slogan: "这套房，冬天能晒到太阳吗？一键瞬切冬夏进深与 3F 遮挡，1:1 客厅 × 桌案剖面双空间采光仪"
+  slogan: "这套房，冬天能晒到太阳吗？右墙 S/A/B/C 买房采光评级 + 一键冬夏瞬切，1:1 客厅 × 桌案剖面双空间采光仪"
   description: |
     这套房，冬天能晒到太阳吗？【PICO Space Program 2026 参赛作品】《向阳》是一款基于 Unity 6 与 PICO SpatialAdapter 的纯离线「朝向、城市与楼层采光决策可视化仪」（零地图、零网络、非 3D 房产 LiDAR 扫描仪）。
 
     选房或规划布局时，平面图只写“南北通透”，却看不到冬至暖阳能否照到沙发、低层何时被对面 18 层高楼遮光。《向阳》内置中国 8 城（北京、上海、广州、深圳、成都、哈尔滨、乌鲁木齐、拉萨）、5 种朝向、3 档楼层（22F/10F/3F）与 365 天真太阳时：
+    • 右墙「买房采光评级诊断牌」（v3.0.0 全新）：胡桃木黄铜展板实时输出 S/A/B/C 评级与百分制得分、冬至有效日照时长、最长连续「最佳晒被时段」及夏至西晒热负荷预警；高层 22F 亮金条「★ S 级 · 黄金采光 (100分)」，切至低层 3F 即降为青条「★ B 级 · 采光一般 (56分)」并给出直白购房结论。
     • 一键「冬夏瞬切」+ 地板青色退潮带：锁定真太阳时（误差 < 0.001 min），一键将北京冬至 4.38m(4m+) 瞬切至夏至 0.69m (-3.69m)（6.35× 进深落差），地板留青色退潮对照带与 32pt 结论横幅。
-    • 0–4m 黄铜进深尺 + 3F 分段日照轴：超 4m 落于 4m+ 止档并透明标示 4.38m(4m+)；切至 3F 后日照轴真实裂变为上下午两段与正午遮挡断层（9.0h → 4.3h），并支持正西 17:30 西晒预警。
-    • Shared Space ↔ Full Space 双空间：1:1 沉浸客厅（含 5 件 PICO AI Generation Service 辅助创作 PBR 家具与移动地影）一键缩回 0.90× 桌案建筑剖面沙盘 + 3D 太阳轨迹弧，可与系统窗口同屏。
-    • 精确天文与 MIT 开源：二至日误差 ±0.02° / 0.00 m，0 自定义 HLSL、0 B GC；完整 Unity 6 C# 源码已 MIT 开源：https://github.com/Oliver-Luo/xiangyang-sunroom-unity
+    • 0–4m 黄铜进深尺 + 3F 分段日照轴：超 4m 落于 4m+ 止档并透明标示 4.38m(4m+)；切至 3F 后日照轴真实裂变为上下午两段与正午遮挡断层（9.0h → 4.3h），并支持正西 17:30 强西晒预警。
+    • 7 件实雕 PBR 软装 + 双空间建筑剖面沙盘：1:1 沉浸客厅含 7 件 PICO AI Generation Service 辅助创作 PBR 模型（全新加入窗台蜷睡晒太阳橘猫与黄铜赤道浑天仪日晷，总计 93,114 面），一键缩回 0.90× Shared Space 桌案建筑剖面沙盘 + 3D 太阳轨迹弧，可与系统窗口同屏。
+    • 精确天文与 MIT 开源：二至日误差 ±0.02° / 0.00 m，34/34 共享材质零自定义 HLSL、0 B GC；完整 Unity 6 C# 源码已 MIT 开源：https://github.com/Oliver-Luo/xiangyang-sunroom-unity
 
     免责声明：天文几何日照模拟，仅供参考，不构成购房或建筑日照合规依据。
   tags:
@@ -30,9 +31,9 @@ app:
       cover: "assets/demo-cover.png"
 
 version:
-  name: "2.0.0"
-  notes: "这套房，冬天能晒到太阳吗？v2.0.0 新增一键「冬夏瞬切」（锁定真太阳时误差 < 0.001 min）与地板青色退潮对照带，直观展示北京冬至 4.38m(4m+) vs 夏至 0.69m (-3.69m) 的 6.35× 进深落差；升级方向性冷暖光影、茶几/书桌解析移动地影、3F 真实分段日照时间轴、0–4m+ 黄铜地板进深尺与 32pt 置顶主结论，Shared Space 桌案沙盘严格零越界并新增胡桃木/黄铜建筑剖面切边，补齐 52.8 秒实机演示视频并公开完整 MIT Unity 6 源码伴生仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 。"
-  review_notes: "Track 2 Unity 6 + PICO SpatialAdapter 双空间采光决策可视化仪，原生同时支持 Unconstrained Full Space（1:1 沉浸客厅）与 Constrained Shared Space（0.90× 等比桌案建筑剖面沙盘 + 3D 太阳轨迹弧，可与系统窗口同屏）。推荐体验路径：启动后轻点底部「冬夏瞬切」看 4.38m(4m+) 瞬切 0.69m (-3.69m) 与地板青色退潮带 → 切换楼层 高层22F→低层3F 看对面 18 层高楼将日照时间轴拆为上下午两段 → 切换正西 17:30 看西晒预警 → 点击「缩回桌案沙盘」切入 Shared Space。纯离线双精度 NOAA/Spencer 天文几何（0 网络/0 地图/0 B GC），底部常驻免责声明（天文几何日照模拟，仅供参考，不构成购房或建筑日照合规依据）。完整 MIT Unity 6 源码详见伴生仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 。"
+  name: "3.0.0"
+  notes: "v3.0.0 重磅升级买房采光决策与空间质感：1）右墙新增胡桃木黄铜「买房采光评级诊断牌」，实时计算 S/A/B/C 评级、百分制得分、冬至时长、最长连续「最佳晒被时段」与夏至西晒热负荷（北京 22F S 级 100 分 vs 3F B 级 56 分一目了然）；2）新增 2 件由 PICO AI Generation Service 辅助创作的窗台 3D Hero 实雕模型——蜷睡晒太阳橘猫（11,208 面）与黄铜赤道浑天仪日晷（11,850 面），全屋达 7 件 93,114 面 PBR 软装，冬夏阳光实时扫过窗台猫背与日晷铜环；3）优化 Full Space HUD 视距零裁切与 19/19 清晰中文字体，保持 34/34 共享材质、0 自定义 HLSL、0 B GC 全门禁通过，并同步更新 52.8s 实机视频与 MIT 伴生源码仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 。"
+  review_notes: "Track 2 Unity 6 + PICO SpatialAdapter 双空间采光决策可视化仪（v3.0.0），原生同时支持 Unconstrained Full Space（1:1 沉浸客厅）与 Constrained Shared Space（0.90× 等比桌案建筑剖面沙盘 + 3D 太阳轨迹弧，可与系统窗口同屏）。推荐体验路径：启动即见右墙「买房采光评级诊断牌」亮金条 S 级 (100分) 及窗台晒太阳橘猫与黄铜日晷 → 轻点底部「冬夏瞬切」看 4.38m(4m+) 瞬切 0.69m (-3.69m) 与地板青色退潮带 → 切换楼层 高层22F→低层3F 看对面 18 层高楼将日照轴拆为上下午两段、右墙同步降为青条 B 级 (56分) 并给出晒被窗口 → 切换正西 17:30 看强西晒预警 → 点击「缩回桌案沙盘」切入 Shared Space。纯离线双精度 NOAA/Spencer 天文几何（0 网络/0 地图/34 共享材质/0 自定义 HLSL/0 B GC），底部常驻免责声明。完整 MIT Unity 6 源码详见伴生仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 。"
 
 build:
   repo_url: "https://github.com/Oliver-Luo/xiangyang-sunroom"
