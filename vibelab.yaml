@@ -30,7 +30,7 @@ app:
 
 version:
   name: "4.0.0"
-  notes: "v4.0.0 完成全屋最后两处程序化软装的实雕 PBR 升级（PICO AI Generation Service 辅助创作，全屋共 9 件实雕英雄模型、86,453 顶点 / 129,232 面，512×512 双协议 PBR）：1）将右墙 14 个基础几何体拼装的书桌组 1:1 替换为 16,360 面北欧白橡木与深古铜极简书桌组（含抽屉黄铜拉手、敞开哑光深古铜笔记本、米白陶瓷杯与拉丝黄铜穹顶台灯），与前方扶手椅及上方右墙采光评级牌均保持充裕留白；2）将右后墙悬浮胡桃木搁板上的两枚圆柱摆件替换为 19,758 面侘寂陶瓷与黄铜花器洞石托盘组（竖纹深古铜双耳瓶 + 镶铜米白花瓶 + 黄铜球镇纸）；3）共享材质预算同步更新至 36/36，继续保持 0 自定义 HLSL、0 B GC 与全门禁通过，并已将主仓 https://github.com/Oliver-Luo/xiangyang-sunroom 与 MIT 伴生源码仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 全部公开开源。"
+  notes: "v4.0.0 完成实雕软装与建筑实景光感双升级（PICO AI Generation Service 辅助创作，全屋共 9 件实雕英雄模型、86,453 顶点 / 129,232 面，36/36 共享材质，0 自定义 HLSL，0 B GC）：1）右墙书桌组升级为 16,360 面北欧白橡木与深古铜极简书桌组，右后墙悬浮搁板摆件升级为 19,758 面侘寂陶瓷黄铜花器洞石托盘组；2）替换 4 套 1024×576 摄影级大气天空全景（正午/日落/清晨/蓝调），将墙面与地板升级为 1024×1024 双协议哑光灰泥与宽板北欧白橡木 PBR（严格对齐 glTF 粗糙度通道消除顶面镜面反光），新增亚麻透光窗帘织纹贴图；3）柔和化日照光斑半影并补足家具/踢脚线/天花接触 AO，优化右墙采光评级牌与主 HUD 空间错位构图（实机稳定 90.0 FPS）；4）主仓 https://github.com/Oliver-Luo/xiangyang-sunroom 与 MIT 伴生源码仓 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 已全部公开开源。"
   review_notes: "Track 2 Unity 6 + PICO SpatialAdapter 双空间采光决策可视化仪（v4.0.0），原生同时支持 Unconstrained Full Space（1:1 沉浸客厅）与 Constrained Shared Space（0.90× 等比桌案建筑剖面沙盘 + 3D 太阳轨迹弧，可与系统窗口同屏）。v4.0.0 在 v3.0.0 基础上补齐右墙书桌组与悬浮搁板花器两件 PICO AI Generation Service 实雕 PBR 模型（全屋 9 件 / 129,232 面，36/36 共享材质，0 自定义 HLSL，0 B GC）。推荐体验路径：启动即见右墙「买房采光评级诊断牌」亮金条 S 级 (100分)、全新实雕书桌组及窗台橘猫/日晷 → 轻点「冬夏瞬切」看 4.38m(4m+) 瞬切至 0.69m (-3.69m) 与地板青色退潮带 → 切换 22F→3F 看对面 18 层高楼遮挡分段 → 切换正西 17:30 看西晒预警 → 点击「缩回桌案沙盘」切入 Shared Space。纯离线双精度 NOAA/Spencer 天文几何（0 网络/0 地图），底部常驻免责声明。完整 MIT 源码详见 https://github.com/Oliver-Luo/xiangyang-sunroom-unity 。"
 
 build:
