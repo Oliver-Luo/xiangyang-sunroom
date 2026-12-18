@@ -16,8 +16,10 @@ Generated via **PICO AI Generation Service** from original concept references, p
 | Brushed-Brass & Pleated Dome Floor Lamp | `Assets/XiangYang/Models/Hero_FloorLamp.obj` | 6,441 | 9,540 | `Hero_FloorLamp_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
 | Fiddle-Leaf Fig in Ribbed Ceramic Pot | `Assets/XiangYang/Models/Hero_Plant.obj` | 13,833 | 20,148 | `Hero_Plant_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
 | Sunlit Sleeping Ginger Cat (Windowsill) | `Assets/XiangYang/Models/Hero_SunCat.obj` | 7,184 | 11,208 | `Hero_SunCat_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
-| Brushed-Brass Equatorial Armillary Sundial | `Assets/XiangYang/Models/Hero_Sundial.obj` | 8,050 | 11,850 | `Hero_Sundial_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
-| **Total Hero 3D Budget** | **7 Hero Models** | **63,224** | **93,114** | **28 PBR Texture Maps** | **Original / MIT** |
+| Brushed-Brass Equatorial Armillary Sundial | `Assets/XiangYang/Models/Hero_Sundial.obj` | 8,048 | 11,850 | `Hero_Sundial_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
+| Scandinavian White-Oak & Bronze Work Desk w/ Laptop, Mug & Brass Lamp (v4.0.0) | `Assets/XiangYang/Models/Hero_WorkDesk.obj` | 11,311 | 16,360 | `Hero_WorkDesk_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
+| Wabi-Sabi Ceramic & Brass Vessels on Travertine Tray (v4.0.0) | `Assets/XiangYang/Models/Hero_LedgeVessels.obj` | 11,920 | 19,758 | `Hero_LedgeVessels_{BaseMap,Normal,MetallicSmoothness,AO}.png` | Original / MIT |
+| **Total Hero 3D Budget** | **9 Hero Models** | **86,453** | **129,232** | **36 PBR Texture Maps** | **Original / MIT** |
 
 ---
 
@@ -43,4 +45,4 @@ Generated deterministically in C# (`Assets/Editor/XiangYangProceduralAssets.cs`)
 
 - **Procedural Meshes (`Assets/XiangYang/Generated/Meshes/`)**: `ChamferedBox.asset`, `ChamferedCylinder.asset`, `SmoothSphere.asset`, `ArcCapsule.asset`, `LampShadeCone.asset`, `SunQuadXZ.asset`, `SunBeamRibbon.asset`, `SheerCurtainDrape.asset` — all origin-centered and Z-symmetric (`Asymmetric Z AABB meshes = 0`).
 - **Procedural Textures (`Assets/XiangYang/Generated/`)**: `Textures/HudBevelAO.png` (`128×128`), `AppIcon_1024.png` (`1024×1024` launcher icon).
-- **Shared Materials (`Assets/XiangYang/Generated/Materials/`)**: `34/34` standard Unity URP (`Lit` / `Unlit`) `.mat` assets, `0` custom HLSL / ShaderGraph files.
+- **Shared Materials (`Assets/XiangYang/Generated/Materials/`)**: `36/36` standard Unity URP (`Lit` / `Unlit`) `.mat` assets, `0` custom HLSL / ShaderGraph files.
